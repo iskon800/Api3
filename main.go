@@ -3610,7 +3610,8 @@ func handleCheck(w http.ResponseWriter, r *http.Request) {
                 elapsed := fmt.Sprintf("%.1fs", time.Since(t0).Seconds())
                 result := buildResult(ccRaw, cr.res, elapsed)
                 if result["Charged"] == "True" {
-                        bin := binLookup(parsed.CC[:6])}
+                        _ = binLookup(parsed.CC[:6])
+                        }
                 jsonResp(w, 200, result)
         case <-time.After(60 * time.Second):
                 // Increased from 50s to 60s — with maxWorkers=1000 the queue drains slower
@@ -3742,7 +3743,8 @@ func handleBatch(w http.ResponseWriter, r *http.Request) {
                         elapsed := fmt.Sprintf("%.1fs", time.Since(t0).Seconds())
                 out := buildResult(ccLine, res, elapsed)
                         if out["Charged"] == "True" {
-                                bin := binLookup(parsed.CC[:6])}
+                                _ = binLookup(parsed.CC[:6])
+                                }
                         b, _ := json.Marshal(out)
                         results <- b
                 }(ccRaw)
