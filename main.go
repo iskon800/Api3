@@ -3862,6 +3862,7 @@ func main() {
 
         mux := http.NewServeMux()
         mux.HandleFunc("/", handleCheck)
+        mux.HandleFunc("/shopify", handleCheck)
         mux.HandleFunc("/batch", handleBatch)
         mux.HandleFunc("/health", handleHealth)
         mux.HandleFunc("/stats", handleStats)
